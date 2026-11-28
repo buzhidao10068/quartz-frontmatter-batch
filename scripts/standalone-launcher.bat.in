@@ -1,0 +1,18 @@
+@echo off
+setlocal DisableDelayedExpansion
+chcp 65001 <nul >nul
+set "QFM_BAT=%~f0"
+set "QFM_ROOT=%~dp0"
+if not defined TEMP goto failed
+set "QFM_EXE=%TEMP%\quartz-frontmatter-%RANDOM%-%RANDOM%-%RANDOM%.exe"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $s=[IO.File]::ReadAllText($env:QFM_BAT); $i=$s.LastIndexOf(':: PAYLOAD',[StringComparison]::Ordinal); if($i -lt 0){throw 'Missing payload.'}; $b=[Convert]::FromBase64String($s.Substring($i+10)); $f=[IO.File]::Open($env:QFM_EXE,'CreateNew'); try { try { $f.Write($b,0,$b.Length) } finally { $f.Dispose() } } catch { [IO.File]::Delete($env:QFM_EXE); throw }" <nul
+if errorlevel 1 goto failed
+"%QFM_EXE%" %*
+set "QFM_EXIT=%errorlevel%"
+del "%QFM_EXE%" >nul 2>nul
+exit /b %QFM_EXIT%
+
+:failed
+echo [ERROR] Could not prepare the tool. Check TEMP permissions and Windows PowerShell availability.
+if "%~1"=="" pause
+exit /b 1

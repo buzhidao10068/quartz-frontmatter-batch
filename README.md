@@ -4,10 +4,10 @@
 
 ## 快速开始
 
-需要 Windows 和 Node.js 22 或更高版本，无需安装 Quartz。
+适用于带有 Windows PowerShell 5.1 和 .NET Framework 4.7 或更高版本的 Windows，建议使用 Windows 10/11。只需一个 BAT 文件，无需安装 Node.js 或 Quartz。
 
-1. 从 [GitHub Releases](https://github.com/buzhidao10068/quartz-frontmatter-batch/releases) 下载文件名以 `-windows.zip` 结尾的运行包并完整解压。该 ZIP 已包含依赖。如果下载的是源码或通过 Git 克隆，请先在项目根目录运行 `npm ci`。
-2. 把要处理的 `.md` 文件或笔记文件夹放到项目目录内，例如 `笔记/`。
+1. 从 [GitHub Releases](https://github.com/buzhidao10068/quartz-frontmatter-batch/releases/latest) 下载 `frontmatter.bat`。也可以下载 ZIP 版，里面附有使用说明。
+2. 把 BAT 放在笔记目录中。工具只处理 BAT 所在目录及其子目录。
 3. 双击 `frontmatter.bat`，选择目录及要修改的属性，核对预览后选择「仅预览，结束」或「备份并写入」。
 
 ## 命令行示例
@@ -31,4 +31,4 @@
 
 设置 `password` 不会加密本地 Markdown 源文件或备份。请勿提交或分享含密码的源文件和备份。
 
-更多参数、处理范围和恢复步骤见[使用说明](./使用说明.md)。维护时可运行 `npm test` 验证脚本行为。
+更多参数、处理范围和恢复步骤见[使用说明](./使用说明.md)。独立版源码位于 `scripts/standalone*.cs`，可用 Windows PowerShell 运行 `scripts/build-standalone.ps1` 重新生成 BAT；原 Node.js 版及其 `npm test` 测试仍保留在源码仓库。
