@@ -1,4 +1,8 @@
 @echo off
+rem Copyright (C) 2026 quartz-frontmatter-batch contributors
+rem SPDX-License-Identifier: GPL-3.0-only
+rem Distributed without warranty. See the license text at the end of this file.
+rem Corresponding source: https://github.com/buzhidao10068/quartz-frontmatter-batch/releases/tag/v@VERSION@
 setlocal DisableDelayedExpansion
 chcp 65001 <nul >nul
 set "QFM_BAT=%~f0"

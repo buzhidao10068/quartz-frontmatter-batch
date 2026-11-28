@@ -2,6 +2,8 @@
 
 批量编辑 Quartz Markdown 文章顶部的 YAML 属性，支持 `draft`、`unlisted`、`password` 和 `stealth`。可以先预览受影响的文件，确认后再备份并写入，文章正文保持原样。
 
+本项目根据 [GNU GPL v3](./LICENSE) 授权（仅第 3 版，`GPL-3.0-only`）。独立版打包了 MIT 许可的 YamlDotNet，其许可证见 [`scripts/YamlDotNet.LICENSE.txt`](./scripts/YamlDotNet.LICENSE.txt)。
+
 ## 快速开始
 
 适用于带有 Windows PowerShell 5.1 和 .NET Framework 4.7 或更高版本的 Windows，建议使用 Windows 10/11。只需一个 BAT 文件，无需安装 Node.js 或 Quartz。
@@ -32,3 +34,5 @@
 设置 `password` 不会加密本地 Markdown 源文件或备份。请勿提交或分享含密码的源文件和备份。
 
 更多参数、处理范围和恢复步骤见[使用说明](./使用说明.md)。独立版源码位于 `scripts/standalone*.cs`，可用 Windows PowerShell 运行 `scripts/build-standalone.ps1` 重新生成 BAT；原 Node.js 版及其 `npm test` 测试仍保留在源码仓库。
+
+每个采用 GPL 的 Windows 版本在同一 [Release](https://github.com/buzhidao10068/quartz-frontmatter-batch/releases) 中提供 `-source.zip` 对应源码包，内含构建脚本和内嵌版本的 YamlDotNet 源码。GPL 全文也随 BAT 和 Windows ZIP 分发。

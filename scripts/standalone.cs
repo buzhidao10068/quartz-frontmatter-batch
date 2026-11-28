@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -80,6 +81,13 @@ internal static class Standalone
   --interactive                     使用交互菜单
   --help, -h                        显示帮助
 双击 BAT 或只传入文件夹可进入交互模式。相对路径从 BAT 所在目录计算。");
+        PrintLicenseNotice();
+    }
+
+    private static void PrintLicenseNotice()
+    {
+        Console.WriteLine("Copyright (C) 2026 quartz-frontmatter-batch contributors");
+        Console.WriteLine("可按 GPL-3.0-only 条款分发；本工具不提供担保。完整条款见 LICENSE 或 BAT 内的许可证文字。");
     }
 
     private static Options Parse(string[] args)
@@ -158,6 +166,7 @@ internal static class Standalone
     private static bool Prompt(Options options)
     {
         Console.WriteLine("Quartz 文章属性批处理（Enter 选择默认项）");
+        PrintLicenseNotice();
         if (options.Directory == null)
         {
             Console.Write("文件夹（Enter 使用 BAT 所在目录）：");

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 import assert from "node:assert/strict"
 import { execFile } from "node:child_process"
 import fs from "node:fs/promises"
