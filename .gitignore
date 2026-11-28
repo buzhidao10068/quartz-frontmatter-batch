@@ -1,2 +1,3 @@
 node_modules/
 .frontmatter-backups/
+/.release/
