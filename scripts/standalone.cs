@@ -169,7 +169,9 @@ internal static class Standalone
         PrintLicenseNotice();
         if (options.Directory == null)
         {
-            Console.Write("文件夹（Enter 使用 BAT 所在目录）：");
+            string displayRoot = root.Length > Path.GetPathRoot(root).Length ? root.TrimEnd('\\', '/') : root;
+            Console.WriteLine("文件夹（Enter 使用 BAT 所在目录）：" + displayRoot);
+            Console.Write("输入其他目录（可留空）：");
             options.Directory = ReadLine().Trim('"');
         }
         ResolveTarget(options.Directory);
